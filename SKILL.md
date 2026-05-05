@@ -1,7 +1,8 @@
 ---
 name: qumra-theme
-description: Build, edit, and publish Qumra Cloud e-commerce themes using the Qalab templating engine (Nunjucks). Use this skill whenever the user is working in a Qumra theme project — i.e. the directory contains a `.qumra/qumra.config.json`, a `widgets/` folder with `widget.njk` + `schema.json` files, a `pages/` folder with page JSON files, or `layouts/layout.njk`. Also triggers on: creating/editing widgets, page JSON, theme settings, header/footer templates, locales, or running `qumra theme dev/publish/bundle/init` and `qumra generate widget` from `@qumra/cli`.
+description: Build, edit, and publish Qumra Cloud e-commerce themes — Qalab (Nunjucks), Tailwind, Alpine. Triggers when the project contains .qumra/qumra.config.json, widgets/, pages/*.json, or layouts/layout.njk; when creating or editing widgets, page JSON, theme settings, or locales; or when running @qumra/cli commands (init, dev, publish, patch, minor, major, generate widget).
 license: MIT
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 # Qumra Cloud Theme Skill
