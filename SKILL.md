@@ -136,6 +136,7 @@ For deep dives load:
 10. **Use `widget.data.X | default(Y)`** for every optional setting — schema defaults aren't always populated when the page JSON omits the key.
 11. **`widget.blocks` may be undefined** — start with `{% set blocks = widget.blocks | default([]) %}`.
 12. **Use `_id` for API calls, `handle`/`slug` for URLs.** Don't mix them.
+    - Canonical URL field is `handle`. Use `product.handle | default(product.slug)` to support legacy themes that exposed `slug`.
 
 ---
 

@@ -132,7 +132,8 @@ From `settings/settings-schema.json`:
 ```njk
 {{ product._id }}
 {{ product.title }}
-{{ product.handle }}                {# or product.slug, depending on theme — check existing widgets #}
+{{ product.handle }}                {# canonical — falls back to product.slug on legacy themes #}
+{{ product.slug }}                  {# legacy alias — prefer .handle on new themes #}
 {{ product.description | safe }}
 {{ product.quantity }}
 {{ product.sku }}

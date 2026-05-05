@@ -163,7 +163,7 @@ Docs: https://docs.qumra.cloud/docs/theme
 
 ```njk
 {% for product in widget.data.products %}
-  <a href="/products/{{ product.slug | default(product.handle) }}" class="block">
+  <a href="/products/{{ product.handle | default(product.slug) }}" class="block">
     {% if product.images | length %}
       <img src="{{ product.images[0].fileUrl }}" alt="{{ product.title }}" loading="lazy">
     {% endif %}

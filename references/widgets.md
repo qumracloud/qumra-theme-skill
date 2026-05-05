@@ -137,7 +137,8 @@ When schema has `"type": "products"`, the value is an array of product objects:
   {
     _id: "697b196df00862d42edd51dd",
     title: "...",
-    slug: "...",          // some themes use `handle`
+    handle: "...",        // canonical
+    slug: "...",          // legacy alias — same value
     description: "...",
     quantity: 50,
     status: "active",
@@ -153,7 +154,7 @@ When schema has `"type": "products"`, the value is an array of product objects:
 
 ```njk
 {% for product in widget.data.products %}
-  <a href="/products/{{ product.slug | default(product.handle) }}">
+  <a href="/products/{{ product.handle | default(product.slug) }}">
     {% if product.images | length %}
       <img src="{{ product.images[0].fileUrl }}" alt="{{ product.title }}">
     {% endif %}
