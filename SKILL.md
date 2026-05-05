@@ -119,6 +119,8 @@ For deep dives load:
 - `references/settings.md` — global theme settings + RTL/i18n
 - `references/store-ajax.md` — Cart/Wishlist/Search/Product managers and endpoints
 - `references/cli.md` — `@qumra/cli` commands and the publish flow
+- `references/ui-partials.md` — `ui/*.njk` partials and locals contracts
+- `references/debugging.md` — troubleshooting common rendering and publish issues
 
 ---
 
@@ -276,8 +278,16 @@ The merchant-facing labels (`label`, `name`, `presets[].name`) should match the 
 ## Files in this skill
 
 - `SKILL.md` — this file (always loaded)
-- `references/` — load only the reference relevant to the task
+- `references/qalab.md` — variables, tags, filters
+- `references/widgets.md` — schema types and widget patterns
+- `references/pages.md` — page JSON structure
+- `references/settings.md` — global settings + RTL/i18n
+- `references/store-ajax.md` — Cart/Wishlist/Search/Product managers
+- `references/cli.md` — `@qumra/cli` commands
+- `references/ui-partials.md` — reusable `ui/*.njk` partials
+- `references/debugging.md` — troubleshooting playbook
 - `examples/widget-banner/` — minimal correct widget (`schema.json` + `widget.njk`)
+- `examples/widget-faq-accordion/` — widget with repeatable blocks (the trickiest pattern)
 - `examples/page-index.json` — minimal home-page JSON
 - `examples/layout.njk` — minimal `layouts/layout.njk` with all required CDN imports
 - `assets/QUMRA-AI-CONTEXT.md` — drop-in cheat sheet to copy into a theme's `.claude/memory/MEMORY.md`

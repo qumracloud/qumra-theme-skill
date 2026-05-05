@@ -82,9 +82,12 @@ qumra-theme-skill/
 │   ├── pages.md                      # page/template JSON
 │   ├── settings.md                   # global settings, layout, RTL, locales
 │   ├── store-ajax.md                 # Cart/Wishlist/Search/Product managers
-│   └── cli.md                        # @qumra/cli commands
+│   ├── cli.md                        # @qumra/cli commands
+│   ├── ui-partials.md                # ui/*.njk partials (locals contracts)
+│   └── debugging.md                  # troubleshooting playbook
 ├── examples/
 │   ├── widget-banner/                # minimal correct widget
+│   ├── widget-faq-accordion/         # widget with repeatable blocks
 │   ├── page-index.json               # minimal homepage
 │   └── layout.njk                    # minimal layouts/layout.njk
 └── assets/
