@@ -209,6 +209,49 @@ Full API in `references/store-ajax.md`.
 
 ---
 
+## Accessibility — apply by default
+
+Themes ship to merchants who serve real customers, including users with screen readers and keyboard-only navigation. Every widget Claude writes must pass these baselines:
+
+1. **Every interactive element has an accessible name.**
+   - Icon-only buttons → `aria-label="{{t('...')}}"`. Example: `<button aria-label="{{t('product.wishlist')}}">♥</button>`.
+   - Image links → `alt` on the `<img>` describing the destination, not the image.
+   - SVG icons that are purely decorative → `aria-hidden="true"`.
+
+2. **Use semantic HTML.**
+   - Site nav → `<nav>` with `aria-label`.
+   - Repeating content cards → `<article>`.
+   - Page sections → `<section>` with a heading inside.
+   - Buttons that submit/trigger actions → `<button>`, never `<div onclick>`.
+
+3. **Heading hierarchy is monotonic.** A widget rendered on a page should pick the right level — usually `<h2>` for a section title, `<h3>` for cards inside it. Never skip levels (`<h2>` → `<h4>`).
+
+4. **Forms have explicit labels.**
+   ```njk
+   <label for="newsletter-email" class="sr-only">{{t('newsletter.email')}}</label>
+   <input id="newsletter-email" type="email" placeholder="{{t('newsletter.placeholder')}}">
+   ```
+   `placeholder` is **not** a label — it disappears on focus and screen readers ignore it.
+
+5. **Focus is visible.** Don't strip `outline` without replacing it. Tailwind: `focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`.
+
+6. **Color contrast.** Theme settings let merchants pick colors — Claude can't enforce contrast at runtime, but for default values aim for WCAG AA (4.5:1 for body text, 3:1 for large text). Never rely on color alone to convey state — pair with text or icon.
+
+7. **`aria-live` for dynamic regions** the user needs to hear about — cart count after add, toast messages, form errors.
+   ```njk
+   <div role="status" aria-live="polite">
+     <span data-cart-count>{{ cart.totalQuantity }}</span>
+   </div>
+   ```
+
+8. **Keyboard operability.** If something opens/closes (dropdown, accordion, modal), it must respond to `Escape`, `Enter`, and `Space`. Alpine.js `@keydown.escape="open = false"` is your friend.
+
+9. **`alt` text on product images** uses `product.title`, not a generic placeholder.
+
+When in doubt, run the widget through a quick mental check: "Can a keyboard user navigate this? Does a screen reader user know what each button does?"
+
+---
+
 ## Common mistakes to avoid
 
 - ❌ `{% t('key') %}` → ✅ `{{t('key')}}`
