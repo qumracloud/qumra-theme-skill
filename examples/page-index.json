@@ -1,0 +1,66 @@
+{
+  "layout": "layout",
+  "title": "الرئيسية",
+  "allowAdd": true,
+  "allowRemove": true,
+  "allowReorder": true,
+  "widgets": [
+    {
+      "name": "البانر الترحيبي",
+      "widget": "welcome-banner",
+      "settings": {
+        "title": "حلول أعمال متكاملة لتطوير مشاريعك",
+        "subtitle": "منتجات وخدمات احترافية مصممة خصيصاً لتلبية احتياجات الشركات",
+        "button_text": "تصفح المنتجات",
+        "button_url": "/products",
+        "alignment": "center"
+      }
+    },
+    {
+      "name": "المنتجات المميزة",
+      "widget": "featured-products",
+      "settings": {
+        "title": "منتجات مميزة",
+        "subtitle": "اختيارات منتقاة بعناية",
+        "layout": "grid",
+        "columns_desktop": "4",
+        "columns_mobile": "2"
+      }
+    },
+    {
+      "name": "الأسئلة الشائعة",
+      "widget": "faq-accordion",
+      "settings": {
+        "title": "الأسئلة الشائعة"
+      },
+      "blocks": [
+        {
+          "name": "طرق الدفع",
+          "block": "question",
+          "settings": {
+            "question": "ما هي طرق الدفع المتاحة؟",
+            "answer": "نقبل الدفع عند الاستلام، البطاقات الائتمانية، وApple Pay."
+          }
+        },
+        {
+          "name": "وقت التوصيل",
+          "block": "question",
+          "settings": {
+            "question": "كم يستغرق التوصيل؟",
+            "answer": "2-5 أيام عمل داخل المملكة."
+          }
+        }
+      ]
+    },
+    {
+      "name": "النشرة البريدية",
+      "widget": "newsletter",
+      "settings": {
+        "title": "ابقَ على اطلاع",
+        "subtitle": "اشترك في نشرتنا للحصول على آخر العروض",
+        "placeholder": "أدخل بريدك الإلكتروني",
+        "button_text": "اشتراك"
+      }
+    }
+  ]
+}

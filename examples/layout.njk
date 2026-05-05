@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="{{ localization.language | default('ar') }}"
+      dir="{% if localization.language == 'en' %}ltr{% else %}rtl{% endif %}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  {% seo %}
+  {% qumra_head %}
+
+  {# ========================================================================
+     Manual library imports — qumra_head DOES NOT include these.
+     ======================================================================== #}
+
+  {# Tailwind CSS (CDN) #}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:        'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            accent:         'var(--color-accent)',
+            secondary:      'var(--color-secondary)',
+            surface:        'var(--color-surface)',
+            border:         'var(--color-border)',
+          },
+          fontFamily: {
+            sans:    ['var(--font-arabic)', 'sans-serif'],
+            arabic:  ['var(--font-arabic)', 'sans-serif'],
+            english: ['var(--font-english)', 'sans-serif'],
+          },
+          borderRadius: {
+            btn: 'var(--radius-btn)',
+          }
+        }
+      }
+    }
+  </script>
+
+  {# Google Fonts — driven by settings #}
+  {% set fontAr = settings.fontArabic  | default('Tajawal') %}
+  {% set fontEn = settings.fontEnglish | default('Poppins') %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family={{ fontAr | replace(' ', '+') }}:wght@300;400;500;700;800&family={{ fontEn | replace(' ', '+') }}:wght@300;400;500;600;700&display=swap">
+
+  {# Swiper.js CSS #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  {# GLightbox CSS #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3/dist/css/glightbox.min.css">
+
+  {# CSS variables driven by theme settings #}
+  <style>
+    :root {
+      --color-primary:        {{ settings.primaryColor       | default('#001F3F') }};
+      --color-primary-dark:   {{ settings.primaryColorDark   | default('#001229') }};
+      --color-accent:         {{ settings.accentColor        | default('#FF4136') }};
+      --color-secondary:      {{ settings.secondaryColor     | default('#0074D9') }};
+      --color-background:     {{ settings.backgroundColor    | default('#FFFFFF') }};
+      --color-surface:        {{ settings.surfaceColor       | default('#F8F9FA') }};
+      --color-border:         {{ settings.borderColor        | default('#E5E7EB') }};
+      --color-text:           {{ settings.textColor          | default('#1A1A2E') }};
+      --font-arabic:          '{{ fontAr }}', sans-serif;
+      --font-english:         '{{ fontEn }}', sans-serif;
+      --radius-btn:           6px;
+    }
+    html, body  { background-color: var(--color-background); color: var(--color-text); }
+    *           { font-family: var(--font-arabic); }
+    html[lang="en"] * { font-family: var(--font-english); }
+    [x-cloak]   { display: none !important; }
+  </style>
+
+  <link rel="stylesheet" href="{{ 'style.css' | assets }}"/>
+
+  {% if settings.customCSS %}<style>{{ settings.customCSS | safe }}</style>{% endif %}
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <div class="sticky top-0 z-40">
+    {% template "header" %}
+  </div>
+
+  <main class="flex-1">
+    {% content %}
+  </main>
+
+  {% template "footer" %}
+
+  {# Toast notifications mount point — used by main.js #}
+  <div id="toast-container"
+       class="fixed top-4 left-1/2 -translate-x-1/2 z-[9999] flex flex-col items-center gap-2 pointer-events-none">
+  </div>
+
+  {# ========================================================================
+     Scripts — load Alpine/Swiper/GLightbox MANUALLY before qumra_scripts.
+     ======================================================================== #}
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3/dist/js/glightbox.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  {% qumra_scripts %}
+
+  <script>
+    window.__QUMRA_CONFIG__ = {
+      currency:       '{{ localization.currency.currencyCode | default("SAR") }}',
+      currencySymbol: '{{ localization.currency.currencySymbol | default("ر.س") }}',
+      language:       '{{ localization.language | default("ar") }}',
+      exchangeRate:   {{ localization.market.exchangeRate | default(1) }},
+      messages: {
+        addedToCart:     '{{t("product.added_to_cart")}}',
+        removedFromCart: '{{t("cart.remove_item")}}',
+        outOfStock:      '{{t("product.out_of_stock")}}',
+        error:           '{{t("common.error")}}'
+      }
+    };
+  </script>
+
+  <script src="{{ 'main.js' | assets }}"></script>
+
+  {% if settings.customJS %}<script>{{ settings.customJS | safe }}</script>{% endif %}
+</body>
+</html>

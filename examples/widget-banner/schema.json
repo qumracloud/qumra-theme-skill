@@ -1,0 +1,74 @@
+{
+  "name": "بانر ترحيبي",
+  "settings": {
+    "title": {
+      "type": "string",
+      "label": "العنوان الرئيسي",
+      "default": "مرحباً بكم في متجرنا"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "العنوان الفرعي",
+      "default": "اكتشف أحدث المنتجات"
+    },
+    "description": {
+      "type": "text",
+      "label": "الوصف",
+      "default": ""
+    },
+    "background_image": {
+      "type": "media",
+      "label": "صورة الخلفية"
+    },
+    "background_color": {
+      "type": "color",
+      "label": "لون الخلفية",
+      "default": "#F8F9FA"
+    },
+    "text_color": {
+      "type": "color",
+      "label": "لون النص",
+      "default": "#1A1A2E"
+    },
+    "show_button": {
+      "type": "boolean",
+      "label": "إظهار زر التسوق",
+      "default": true
+    },
+    "button_text": {
+      "type": "string",
+      "label": "نص الزر",
+      "default": "تسوق الآن"
+    },
+    "button_url": {
+      "type": "string",
+      "label": "رابط الزر",
+      "default": "/products"
+    },
+    "alignment": {
+      "type": "select",
+      "label": "محاذاة المحتوى",
+      "default": "center",
+      "options": [
+        { "value": "start", "label": "البداية" },
+        { "value": "center", "label": "الوسط" },
+        { "value": "end", "label": "النهاية" }
+      ]
+    },
+    "padding_y": {
+      "type": "range",
+      "label": "الحشو الرأسي",
+      "default": 64,
+      "min": 16,
+      "max": 160,
+      "step": 8,
+      "unit": "px"
+    }
+  },
+  "presets": [
+    {
+      "category": "الصفحة الرئيسية",
+      "name": "بانر ترحيبي"
+    }
+  ]
+}

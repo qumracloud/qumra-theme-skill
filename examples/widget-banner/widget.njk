@@ -1,0 +1,66 @@
+{# Welcome banner — minimal correct widget pattern.
+   Demonstrates: defaults, optional media, RTL-safe alignment,
+   translations, conditional rendering. #}
+
+{% set title       = widget.data.title            | default('') %}
+{% set subtitle    = widget.data.subtitle         | default('') %}
+{% set description = widget.data.description      | default('') %}
+{% set bgImage     = widget.data.background_image %}
+{% set bgColor     = widget.data.background_color | default('#F8F9FA') %}
+{% set textColor   = widget.data.text_color       | default('#1A1A2E') %}
+{% set showButton  = widget.data.show_button if widget.data.show_button is defined else true %}
+{% set btnText     = widget.data.button_text      | default(t('common.shop_now')) %}
+{% set btnUrl      = widget.data.button_url       | default('/products') %}
+{% set alignment   = widget.data.alignment        | default('center') %}
+{% set paddingY    = widget.data.padding_y        | default(64) %}
+
+<section
+  class="relative w-full"
+  style="
+    background-color: {{ bgColor }};
+    color: {{ textColor }};
+    padding-top: {{ paddingY }}px;
+    padding-bottom: {{ paddingY }}px;
+    {% if bgImage and bgImage.fileUrl %}
+      background-image: url('{{ bgImage.fileUrl }}');
+      background-size: cover;
+      background-position: center;
+    {% endif %}
+  ">
+
+  {% if bgImage and bgImage.fileUrl %}
+    <div class="absolute inset-0 bg-black/30"></div>
+  {% endif %}
+
+  <div class="container mx-auto px-4 relative">
+    <div class="max-w-2xl
+      {% if alignment == 'start' %}text-start me-auto{% elif alignment == 'end' %}text-end ms-auto{% else %}text-center mx-auto{% endif %}">
+
+      {% if title %}
+        <h1 class="text-3xl md:text-5xl font-bold mb-3">{{ title }}</h1>
+      {% endif %}
+
+      {% if subtitle %}
+        <p class="text-lg md:text-xl opacity-90 mb-4">{{ subtitle }}</p>
+      {% endif %}
+
+      {% if description %}
+        <div class="prose prose-sm md:prose-base mb-6 mx-auto">
+          {{ description | safe }}
+        </div>
+      {% endif %}
+
+      {% if showButton and btnText %}
+        <a href="{{ btnUrl }}"
+           class="inline-flex items-center gap-2 bg-primary text-white
+                  px-6 py-3 rounded-btn font-medium
+                  hover:bg-primary-dark transition-colors">
+          {{ btnText }}
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
