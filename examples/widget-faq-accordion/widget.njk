@@ -1,0 +1,68 @@
+{# FAQ Accordion — demonstrates the blocks pattern.
+   Key things to copy:
+   - Always default `widget.blocks` to []
+   - Each block accessed via `block.settings.<key>`
+   - Render `text` schema fields with `| safe`
+   - Accessible accordion: aria-expanded, aria-controls, keyboard support via Alpine
+   - Direction-aware chevron with rtl:rotate-180 #}
+
+{% set title    = widget.data.title            | default('') %}
+{% set subtitle = widget.data.subtitle         | default('') %}
+{% set bg       = widget.data.background_color | default('#FFFFFF') %}
+{% set columns  = widget.data.columns          | default('1') %}
+{% set blocks   = widget.blocks                | default([]) %}
+
+<section class="py-12" style="background-color: {{ bg }};" aria-labelledby="faq-title-{{ widget._id | default('faq') }}">
+  <div class="container mx-auto px-4">
+    {% if title %}
+      <h2 id="faq-title-{{ widget._id | default('faq') }}"
+          class="text-2xl md:text-3xl font-bold mb-2 text-center">
+        {{ title }}
+      </h2>
+    {% endif %}
+
+    {% if subtitle %}
+      <p class="text-center text-gray-600 mb-8">{{ subtitle }}</p>
+    {% endif %}
+
+    {% if blocks | length == 0 %}
+      <p class="text-center text-gray-400">{{t('faq.empty')}}</p>
+    {% else %}
+      <div class="grid {% if columns == '2' %}md:grid-cols-2{% else %}grid-cols-1{% endif %} gap-4 max-w-3xl mx-auto">
+        {% for block in blocks %}
+          {% set qid = 'faq-' ~ loop.index %}
+          <div class="border border-gray-200 rounded-lg overflow-hidden"
+               x-data="{ open: false }">
+            <button type="button"
+                    @click="open = !open"
+                    @keydown.escape="open = false"
+                    :aria-expanded="open.toString()"
+                    aria-controls="{{ qid }}-panel"
+                    id="{{ qid }}-trigger"
+                    class="w-full flex items-center justify-between p-4 text-start font-medium
+                           hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none">
+              <span>{{ block.settings.question | default('') }}</span>
+              <svg class="w-5 h-5 transition-transform shrink-0 ms-2 rtl:rotate-180"
+                   :class="{ 'rotate-180': open }"
+                   fill="none"
+                   stroke="currentColor"
+                   viewBox="0 0 24 24"
+                   aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div x-show="open"
+                 x-collapse
+                 x-cloak
+                 id="{{ qid }}-panel"
+                 role="region"
+                 aria-labelledby="{{ qid }}-trigger"
+                 class="px-4 pb-4 text-gray-600 prose prose-sm">
+              {{ block.settings.answer | default('') | safe }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

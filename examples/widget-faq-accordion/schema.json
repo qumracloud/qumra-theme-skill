@@ -1,0 +1,52 @@
+{
+  "name": "الأسئلة الشائعة",
+  "settings": {
+    "title": {
+      "type": "string",
+      "label": "العنوان",
+      "default": "الأسئلة الشائعة"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "العنوان الفرعي",
+      "default": ""
+    },
+    "background_color": {
+      "type": "color",
+      "label": "لون الخلفية",
+      "default": "#FFFFFF"
+    },
+    "columns": {
+      "type": "select",
+      "label": "عدد الأعمدة",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "عمود واحد" },
+        { "value": "2", "label": "عمودان" }
+      ]
+    }
+  },
+  "blocks": {
+    "question": {
+      "name": "سؤال",
+      "settings": {
+        "question": {
+          "type": "string",
+          "label": "السؤال",
+          "default": ""
+        },
+        "answer": {
+          "type": "text",
+          "label": "الإجابة",
+          "default": ""
+        }
+      }
+    }
+  },
+  "presets": [
+    {
+      "category": "عام",
+      "name": "الأسئلة الشائعة"
+    }
+  ]
+}
